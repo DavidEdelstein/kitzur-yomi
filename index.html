@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kitzur Shulchan Aruch Yomi</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #faf9f6;
+      --bg-card: #ffffff;
+      --bg-subtle: #f3f1ec;
+      --border-color: #e6e2d8;
+      --text-primary: #1c1917;
+      --text-secondary: #57534e;
+      --accent: #1e3a5f;
+      --accent-soft: #eef3f8;
+      --badge-he: #f4efe6;
+      --badge-he-text: #7c5827;
+    }
+    [data-theme="sepia"] {
+      --bg-page: #ede0c4;
+      --bg-card: #fdf9ef;
+      --bg-subtle: #e4d3b0;
+      --border-color: #cbb68d;
+      --text-primary: #1a1208;
+      --text-secondary: #523e26;
+      --accent: #7a3e10;
+      --accent-soft: #ead6b0;
+      --badge-he: #e5cfa6;
+      --badge-he-text: #5e2e0a;
+    }
+    [data-theme="slate"] {
+      --bg-page: #1b2232;
+      --bg-card: #252e42;
+      --bg-subtle: #2e3952;
+      --border-color: #3d4b69;
+      --text-primary: #f1f5f9;
+      --text-secondary: #b4c2d9;
+      --accent: #38bdf8;
+      --accent-soft: #1a334d;
+      --badge-he: #372f22;
+      --badge-he-text: #fcd34d;
+    }
+    [data-theme="slate"] .accent-bg {
+      color: #0b1320;
+    }
+    [data-theme="dark"] {
+      --bg-page: #111318;
+      --bg-card: #191c24;
+      --bg-subtle: #222631;
+      --border-color: #2b303d;
+      --text-primary: #f1f3f5;
+      --text-secondary: #9ca3af;
+      --accent: #60a5fa;
+      --accent-soft: #1e293b;
+      --badge-he: #262b36;
+      --badge-he-text: #fbbf24;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .font-hebrew {
+      font-family: 'Frank Ruhl Libre', 'Times New Roman', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+    }
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+    .text-muted {
+      color: var(--text-secondary);
+    }
+    .accent-bg {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .accent-bg {
+      color: #0f172a;
+    }
+    .accent-soft-bg {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+    .he-badge {
+      background-color: var(--badge-he);
+      color: var(--badge-he-text);
+    }
+    .halacha-prose sup {
+      font-size: 0.7em;
+      opacity: 0.7;
+      margin: 0 1px;
+    }
+    .halacha-prose small {
+      font-size: 0.85em;
+      opacity: 0.85;
+    }
+  </style>
+  <meta name="theme-color" content="#1e3a5f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-200 selection:text-stone-900">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--bg-page) 88%, transparent); border-color: var(--border-color);">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl accent-bg flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 6.5C2 5.4 2.9 4.5 4 4.5h5.5c1.4 0 2.5 1.1 2.5 2.5v12.5c0-.8-.9-1.5-2-1.5H4c-1.1 0-2-.9-2-2V6.5z"/>
+            <path d="M22 6.5c0-1.1-.9-2-2-2h-5.5C13.1 4.5 12 5.6 12 7v12.5c0-.8.9-1.5 2-1.5h6c1.1 0 2-.9 2-2V6.5z"/>
+            <path d="M16 4.5v5l1.5-1.1L19 9.5v-5" fill="currentColor" stroke="none" opacity="0.85"/>
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-semibold tracking-tight truncate">Kitzur Yomi</h1>
+          <p class="text-[11px] text-muted hidden md:block leading-none">Kitzur Shulchan Aruch Daily Study</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="openProgressBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium surface-subtle hover:opacity-85 transition cursor-pointer" title="View progress, catch-up checklist & streak">
+          <i data-lucide="calendar-check-2" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
+          <span id="learnedCountText">0d</span>
+        </button>
+        <button id="openJumpBtn" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium surface-subtle hover:opacity-85 transition cursor-pointer" title="Search topics, keywords, or Siman 1–221">
+          <i data-lucide="search" class="w-3.5 h-3.5" style="color: var(--accent);"></i>
+          <span>Search Topics</span>
+          <span class="hidden sm:inline text-[10px] px-1.5 py-0.5 rounded surface-card text-muted">1–221</span>
+        </button>
+        <button id="openRulesBtn" type="button" class="w-8 h-8 sm:w-auto sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium surface-card hover:opacity-85 transition cursor-pointer inline-flex items-center justify-center gap-1.5" title="Calendar Rules">
+          <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
+          <span class="hidden lg:inline">Rules</span>
+        </button>
+        <button id="openSettingsBtn" type="button" class="w-8 h-8 sm:w-auto sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium surface-card hover:opacity-85 transition cursor-pointer inline-flex items-center justify-center gap-1.5" title="Reading Settings (Layout, Font, Theme)">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Settings</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-5">
+    <!-- Date & Assignment Header Card -->
+    <section class="surface-card rounded-2xl p-4 sm:p-5 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <!-- Date Navigation -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="prevDayBtn" type="button" class="w-9 h-9 rounded-xl surface-subtle flex items-center justify-center hover:opacity-80 transition cursor-pointer shrink-0" aria-label="Previous day">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 id="gregorianDateLabel" class="text-base sm:text-lg font-semibold tracking-tight">Loading date…</h2>
+              <button id="todayBtn" type="button" class="hidden px-2 py-0.5 rounded-md text-[11px] font-semibold accent-soft-bg hover:opacity-80 transition cursor-pointer">
+                Today
+              </button>
+            </div>
+            <div class="flex items-center gap-2 text-xs sm:text-sm text-muted mt-0.5 flex-wrap">
+              <span id="hebrewDateEn">—</span>
+              <span class="opacity-40">•</span>
+              <span id="hebrewDateHe" class="font-hebrew text-sm sm:text-base">—</span>
+            </div>
+          </div>
+
+          <button id="nextDayBtn" type="button" class="w-9 h-9 rounded-xl surface-subtle flex items-center justify-center hover:opacity-80 transition cursor-pointer shrink-0" aria-label="Next day">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+
+          <label class="relative w-9 h-9 rounded-xl surface-subtle flex items-center justify-center hover:opacity-80 transition cursor-pointer shrink-0" title="Pick a date">
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+            <input id="datePickerInput" type="date" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" aria-label="Select date" />
+          </label>
+        </div>
+
+        <!-- Daily Assignment & Learned Toggle -->
+        <div class="flex items-center justify-between md:justify-end gap-3 pt-3 md:pt-0 border-t md:border-t-0" style="border-color: var(--border-color);">
+          <div class="text-left md:text-right">
+            <div class="text-[11px] uppercase tracking-wider font-semibold text-muted" id="modeSubtitle">Today's Yomi</div>
+            <div class="flex items-center gap-2 mt-0.5 flex-wrap md:justify-end">
+              <span id="assignmentEn" class="text-sm sm:text-base font-bold">—</span>
+              <span id="assignmentHe" class="font-hebrew text-base sm:text-lg font-bold he-badge px-2 py-0.5 rounded-md">—</span>
+            </div>
+          </div>
+
+          <button id="markLearnedBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer shrink-0 surface-subtle">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span id="markLearnedLabel">Mark Learned</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Custom Siman Banner (hidden unless browsing a custom Siman) -->
+      <div id="customSimanBanner" class="hidden mt-3 pt-3 border-t flex items-center justify-between gap-3 text-xs" style="border-color: var(--border-color);">
+        <span class="text-muted">Viewing custom Siman outside the daily calendar.</span>
+        <button id="returnToDailyBtn" type="button" class="font-semibold underline cursor-pointer" style="color: var(--accent);">Return to Daily Yomi</button>
+      </div>
+    </section>
+
+
+
+    <!-- Main Content Area -->
+    <section id="contentArea" class="space-y-4">
+      <!-- Loading Skeleton -->
+      <div id="loadingState" class="surface-card rounded-2xl p-6 space-y-4 animate-pulse">
+        <div class="h-5 w-48 rounded bg-stone-300/40"></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-2.5">
+            <div class="h-4 w-full rounded bg-stone-300/40"></div>
+            <div class="h-4 w-5/6 rounded bg-stone-300/40"></div>
+            <div class="h-4 w-4/6 rounded bg-stone-300/40"></div>
+          </div>
+          <div class="space-y-2.5">
+            <div class="h-4 w-full rounded bg-stone-300/40"></div>
+            <div class="h-4 w-5/6 rounded bg-stone-300/40"></div>
+            <div class="h-4 w-4/6 rounded bg-stone-300/40"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Attribution -->
+    <footer class="pt-4 pb-8 text-center text-xs text-muted space-y-1">
+      <p>Official Hebrew-date Kitzur Yomi schedule • Hebrew &amp; English texts via Sefaria</p>
+    </footer>
+  </main>
+
+
+
+  <!-- Progress & Catch-Up Modal -->
+  <div id="progressModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="surface-card rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-xl flex flex-col max-h-[88vh]">
+      <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--border-color);">
+        <div>
+          <h3 class="text-base font-semibold">Progress &amp; Catch-Up</h3>
+          <p class="text-xs text-muted">Track your daily streak, spot missed days, and jump back in</p>
+        </div>
+        <button id="closeProgressBtn" type="button" class="w-8 h-8 rounded-lg surface-subtle flex items-center justify-center cursor-pointer shrink-0" aria-label="Close">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="progressModalBody" class="pt-4 overflow-y-auto space-y-5 flex-1 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- Reading Settings Modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="surface-card rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-semibold">Reading Settings</h3>
+        <button id="closeSettingsBtn" type="button" class="w-8 h-8 rounded-lg surface-subtle flex items-center justify-center cursor-pointer" aria-label="Close">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Display Layout</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl surface-subtle" role="group" aria-label="Display layout">
+            <button data-layout="side" type="button" class="layout-btn px-2.5 py-2 rounded-lg text-xs font-medium transition cursor-pointer">Side by Side</button>
+            <button data-layout="stacked" type="button" class="layout-btn px-2.5 py-2 rounded-lg text-xs font-medium transition cursor-pointer">Stacked</button>
+            <button data-layout="he" type="button" class="layout-btn px-2.5 py-2 rounded-lg text-xs font-medium transition cursor-pointer font-hebrew">עברית</button>
+            <button data-layout="en" type="button" class="layout-btn px-2.5 py-2 rounded-lg text-xs font-medium transition cursor-pointer">English</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Text Size</label>
+          <div class="flex items-center justify-between p-1.5 rounded-xl surface-subtle">
+            <button id="fontDownBtn" type="button" class="px-4 py-1.5 rounded-lg text-xs font-semibold surface-card hover:opacity-80 transition cursor-pointer" aria-label="Decrease font size">A-</button>
+            <span id="fontSizeLabel" class="text-xs font-semibold">M</span>
+            <button id="fontUpBtn" type="button" class="px-4 py-1.5 rounded-lg text-xs font-semibold surface-card hover:opacity-80 transition cursor-pointer" aria-label="Increase font size">A+</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Color Theme</label>
+          <div class="grid grid-cols-4 gap-1.5 p-1 rounded-xl surface-subtle" role="group" aria-label="Color theme">
+            <button data-theme-btn="light" type="button" class="theme-btn px-2.5 py-2 rounded-lg text-xs font-medium transition cursor-pointer">Light</button>
+            <button data-theme-btn="sepia" type="button" class="theme-btn px-2.5 py-2 rounded-lg text-xs font-medium transition cursor-pointer">Sepia</button>
+            <button data-theme-btn="slate" type="button" class="theme-btn px-2.5 py-2 rounded-lg text-xs font-medium transition cursor-pointer">Slate</button>
+            <button data-theme-btn="dark" type="button" class="theme-btn px-2.5 py-2 rounded-lg text-xs font-medium transition cursor-pointer">Dark</button>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t space-y-2.5" style="border-color: var(--border-color);">
+          <div class="flex items-center justify-between">
+            <label for="reminderToggle" class="text-xs font-semibold uppercase tracking-wider text-muted">Daily Study Reminder</label>
+            <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-medium">
+              <input id="reminderToggle" type="checkbox" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer" />
+              <span id="reminderStatusLabel">Off</span>
+            </label>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="reminderTimeInput" type="time" value="08:00" class="flex-1 px-3 py-2 rounded-xl text-xs sm:text-sm surface-subtle focus:outline-none" style="color: var(--text-primary);" aria-label="Reminder time" />
+            <button id="downloadIcsBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold accent-soft-bg hover:opacity-85 transition cursor-pointer shrink-0" title="Download recurring daily calendar reminder">
+              Add to Calendar (.ics)
+            </button>
+          </div>
+          <p class="text-[11px] text-muted leading-snug">
+            In-app reminders notify while this page is open. Use <strong>Add to Calendar (.ics)</strong> for daily phone or desktop alerts anytime.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendar Rules Modal -->
+  <div id="rulesModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="surface-card rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-xl space-y-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-semibold">Kitzur Shulchan Aruch Yomi Calendar Rules</h3>
+        <button id="closeRulesBtn" type="button" class="w-8 h-8 rounded-lg surface-subtle flex items-center justify-center cursor-pointer" aria-label="Close">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="text-sm text-muted space-y-3 leading-relaxed">
+        <p>
+          Unlike linear daily study cycles, <strong style="color: var(--text-primary);">Kitzur Shulchan Aruch Yomi</strong> follows the Hebrew calendar so you complete the entire book in one year while learning the laws of each holiday right before it arrives.
+        </p>
+        <div class="surface-subtle rounded-xl p-3.5 space-y-2">
+          <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-primary);">Month Length &amp; Leap Year Adjustments</p>
+          <ul class="list-disc pl-4 space-y-1.5 text-xs sm:text-sm">
+            <li><strong>* Short Cheshvan (29 days):</strong> When Cheshvan has only 29 days, <strong>19:8–13</strong> are studied on 29 Cheshvan, and <strong>19:14–20:7</strong> on 1 Kislev.</li>
+            <li><strong>* Short Kislev (29 days):</strong> When Kislev has only 29 days, <strong>32:23–33:2</strong> are studied on 29 Kislev, and <strong>33:3–End</strong> on 1 Teves.</li>
+            <li><strong>** Hebrew Leap Years (Adar I):</strong> During a leap year, <strong>Adar I</strong> has no designated daily limud — it is used either to catch up on missed days or to review difficult halachos for better understanding. The standard schedule resumes on <strong>1 Adar II</strong> (66:7–10).</li>
+          </ul>
+        </div>
+        <p class="text-xs">
+          Whenever a selected date falls in Adar I of a leap year, this app automatically marks it as a Review Month with no designated limud and lets you jump to any Siman to review.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Super Table of Contents & Keyword Search Modal -->
+  <div id="jumpModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="surface-card rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-xl flex flex-col max-h-[88vh]">
+      <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--border-color);">
+        <div>
+          <h3 class="text-base font-semibold">Table of Contents &amp; Topic Search</h3>
+          <p class="text-xs text-muted">Search by keyword (e.g. kosher, shabbos, tzedakah, purim) or jump to Siman 1–221</p>
+        </div>
+        <button id="closeJumpBtn" type="button" class="w-8 h-8 rounded-lg surface-subtle flex items-center justify-center cursor-pointer shrink-0" aria-label="Close">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Search + Direct Siman Jump -->
+      <div class="pt-3 pb-3 flex flex-col sm:flex-row gap-2.5 border-b" style="border-color: var(--border-color);">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="topicSearchInput" type="text" placeholder="Search topics: kosher, candles, charity, mourning..." class="w-full pl-9 pr-8 py-2 rounded-xl text-sm surface-subtle focus:outline-none" style="color: var(--text-primary);" />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:opacity-80 cursor-pointer" aria-label="Clear search">
+            <i data-lucide="x-circle" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <form id="jumpForm" class="flex gap-1.5 shrink-0">
+          <input id="simanInput" type="number" min="1" max="221" placeholder="Siman #" class="w-24 px-3 py-2 rounded-xl text-sm surface-subtle focus:outline-none" style="color: var(--text-primary);" required />
+          <button type="submit" class="px-3.5 py-2 rounded-xl text-sm font-semibold accent-bg cursor-pointer hover:opacity-90 transition">Go</button>
+        </form>
+      </div>
+
+      <!-- Dynamic Search Results / Super TOC Container -->
+      <div id="tocContainer" class="pt-3 overflow-y-auto space-y-2.5 flex-1 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg accent-bg transition-opacity"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'kitzur_yomi_prefs_v1';
+      const LEARNED_KEY = 'kitzur_yomi_learned_v1';
+      const SEIF_PROGRESS_KEY = 'kitzur_yomi_seif_progress_v1';
+      const FLAGGED_KEY = 'kitzur_yomi_flagged_v1';
+      const SIMAN_CACHE_KEY = 'kitzur_yomi_siman_cache_v1';
+      const REMINDER_KEY = 'kitzur_yomi_reminder_v1';
+
+      const FONT_SIZES = [
+        { label: 'S', he: '1.15rem', en: '0.92rem' },
+        { label: 'M', he: '1.35rem', en: '1.02rem' },
+        { label: 'L', he: '1.55rem', en: '1.14rem' },
+        { label: 'XL', he: '1.8rem', en: '1.26rem' }
+      ];
+
+      // Built-in fallback if external APIs are unreachable
+      const FALLBACK_SIMAN_1 = {
+        siman: 1,
+        heTitle: 'קיצור שולחן ערוך א׳',
+        title: 'Kitzur Shulchan Aruch 1',
+        he: [
+          'שִׁוִּיתִי ה׳ לְנֶגְדִּי תָמִיד, הוּא כְּלָל גָּדוֹל בַּתּוֹרָה וּבְמַעֲלוֹת הַצַּדִּיקִים אֲשֶׁר הוֹלְכִים לִפְנֵי הָאֱלֹהִים. כִּי אֵין יְשִׁיבַת הָאָדָם וּתְנוּעוֹתָיו וַעֲסָקָיו וְהוּא לְבַדּוֹ בְּבֵיתוֹ, כִּישִׁיבָתוֹ וּתְנוּעוֹתָיו וַעֲסָקָיו וְהוּא לִפְנֵי מֶלֶךְ גָּדוֹל.',
+          'יִתְגַּבֵּר כָּאֲרִי לַעֲמוֹד בַּבֹּקֶר לַעֲבוֹדַת בּוֹרְאוֹ, שֶׁיְּהֵא הוּא מְעוֹרֵר הַשַּׁחַר, כְּדִכְתִיב: עוּרָה כְבוֹדִי, עוּרָה הַנֵּבֶל וְכִנּוֹר, אָעִירָה שָּׁחַר.',
+          'כְּשֶׁיִּתְעוֹרֵר מִשְּׁנָתוֹ, יֹאמַר מִיָּד: מוֹדֶה אֲנִי לְפָנֶיךָ מֶלֶךְ חַי וְקַיָּם שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי בְּחֶמְלָה, רַבָּה אֱמוּנָתֶךָ.'
+        ],
+        text: [
+          '"I have set Hashem before me always" — this is a major principle in the Torah and among the virtues of the righteous who walk before God. For a person\'s demeanor, movements, and dealings when alone at home are not the same as when standing before a great king.',
+          'One should strengthen himself like a lion to rise in the morning for the service of his Creator, so that he awakens the dawn, as it is written: "Awake, my soul; awake, harp and lyre; I will awaken the dawn."',
+          'Immediately upon awakening from sleep, one should say: "Modeh ani lefanecha, Melech chai v\'kayam, shehechezarta bi nishmati b\'chemlah, rabbah emunatecha" (I thank You, living and enduring King, for restoring my soul to me with compassion; great is Your faithfulness).'
+        ]
+      };
+
+      const state = {
+        currentDate: toISODate(new Date()),
+        customSiman: null,
+        layout: 'side',
+        theme: 'light',
+        fontIdx: 1,
+        learnedDates: {},
+        seifProgress: {},
+        flaggedSeifim: {},
+        activeSeifKeys: [],
+        progressMode: 'month',
+        progressTapMode: 'check',
+        progressMonthOffset: 0,
+        hebcalData: null,
+        reminder: { enabled: false, time: '08:00', lastFiredDate: '' },
+        simanCache: {}
+      };
+
+      // Load saved preferences safely
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        if (['side', 'stacked', 'he', 'en'].includes(saved.layout)) state.layout = saved.layout;
+        if (['light', 'sepia', 'slate', 'dark'].includes(saved.theme)) state.theme = saved.theme;
+        if (typeof saved.fontIdx === 'number' && saved.fontIdx >= 0 && saved.fontIdx < FONT_SIZES.length) {
+          state.fontIdx = saved.fontIdx;
+        }
+      } catch (_) {}
+
+      try {
+        const learned = JSON.parse(localStorage.getItem(LEARNED_KEY) || '{}');
+        if (learned && typeof learned === 'object') state.learnedDates = learned;
+      } catch (_) {}
+
+      function savePrefs() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            layout: state.layout,
+            theme: state.theme,
+            fontIdx: state.fontIdx
+          }));
+        } catch (_) {}
+      }
+
+      try {
+        const sp = JSON.parse(localStorage.getItem(SEIF_PROGRESS_KEY) || '{}');
+        if (sp && typeof sp === 'object') state.seifProgress = sp;
+      } catch (_) {}
+
+      function saveLearned() {
+        try {
+          localStorage.setItem(LEARNED_KEY, JSON.stringify(state.learnedDates));
+        } catch (_) {}
+      }
+
+      try {
+        const fl = JSON.parse(localStorage.getItem(FLAGGED_KEY) || '{}');
+        if (fl && typeof fl === 'object') state.flaggedSeifim = fl;
+      } catch (_) {}
+
+      try {
+        const sc = JSON.parse(localStorage.getItem(SIMAN_CACHE_KEY) || '{}');
+        if (sc && typeof sc === 'object') state.simanCache = sc;
+      } catch (_) {}
+
+      try {
+        const rm = JSON.parse(localStorage.getItem(REMINDER_KEY) || '{}');
+        if (rm && typeof rm === 'object') {
+          state.reminder = {
+            enabled: Boolean(rm.enabled),
+            time: typeof rm.time === 'string' && /^\d{2}:\d{2}$/.test(rm.time) ? rm.time : '08:00',
+            lastFiredDate: rm.lastFiredDate || ''
+          };
+        }
+      } catch (_) {}
+
+      function saveReminder() {
+        try {
+          localStorage.setItem(REMINDER_KEY, JSON.stringify(state.reminder));
+        } catch (_) {}
+      }
+
+      function saveSeifProgress() {
+        try {
+          localStorage.setItem(SEIF_PROGRESS_KEY, JSON.stringify(state.seifProgress));
+        } catch (_) {}
+      }
+
+      function saveFlagged() {
+        try {
+          localStorage.setItem(FLAGGED_KEY, JSON.stringify(state.flaggedSeifim));
+        } catch (_) {}
+      }
+
+      function saveSimanCache() {
+        try {
+          const keys = Object.keys(state.simanCache);
+          if (keys.length > 40) {
+            // Keep the 40 most recently added keys
+            const trimmed = {};
+            for (const k of keys.slice(-40)) trimmed[k] = state.simanCache[k];
+            state.simanCache = trimmed;
+          }
+          localStorage.setItem(SIMAN_CACHE_KEY, JSON.stringify(state.simanCache));
+        } catch (_) {}
+      }
+
+      function toISODate(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function shiftISODate(iso, deltaDays) {
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        dt.setDate(dt.getDate() + deltaDays);
+        return toISODate(dt);
+      }
+
+      function formatGregorian(iso) {
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        return dt.toLocaleDateString('en-US', {
+          weekday: 'long',
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+      }
+
+      // Hebrew Gematria converter (1–400+)
+      function toHebrewGematria(num) {
+        if (!num || num < 1) return '';
+        const ones = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'];
+        const tens = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'];
+        const hundreds = ['', 'ק', 'ר', 'ש', 'ת'];
+        let n = Math.floor(num);
+        let out = '';
+        if (n >= 100) {
+          const h = Math.floor(n / 100);
+          out += hundreds[h] || '';
+          n %= 100;
+        }
+        if (n === 15) {
+          out += 'טו';
+        } else if (n === 16) {
+          out += 'טז';
+        } else {
+          if (n >= 10) {
+            out += tens[Math.floor(n / 10)];
+            n %= 10;
+          }
+          if (n > 0) {
+            out += ones[n];
+          }
+        }
+        if (out.length === 1) return out + '׳';
+        if (out.length > 1) return out.slice(0, -1) + '״' + out.slice(-1);
+        return out;
+      }
+
+      function sanitizeHTML(raw) {
+        if (!raw) return '';
+        const div = document.createElement('div');
+        div.innerHTML = String(raw);
+        const allowed = new Set(['B', 'I', 'STRONG', 'EM', 'SUP', 'SUB', 'SMALL', 'BR', 'SPAN']);
+        function walk(node) {
+          const children = Array.from(node.childNodes);
+          for (const child of children) {
+            if (child.nodeType === 1) {
+              if (!allowed.has(child.tagName)) {
+                const text = document.createTextNode(child.textContent || '');
+                node.replaceChild(text, child);
+              } else {
+                while (child.attributes.length > 0) {
+                  child.removeAttribute(child.attributes[0].name);
+                }
+                walk(child);
+              }
+            }
+          }
+        }
+        walk(div);
+        return div.innerHTML;
+      }
+
+      // Parse Hebcal Kitzur assignment string like "15:7-E", "107:1-108:3", "66:7-10", "136:1"
+      function parseAssignment(rawTitle) {
+        if (!rawTitle) return null;
+        const cleaned = rawTitle.replace(/^.*?(\d+:\d+.*)$/, '$1').trim();
+        const rangeMatch = cleaned.match(/^(\d+):(\d+)(?:-(\d+)(?::(\d+|E))?|-(E))?$/i);
+        if (!rangeMatch) return null;
+
+        const startSiman = parseInt(rangeMatch[1], 10);
+        const startSeif = parseInt(rangeMatch[2], 10);
+
+        if (rangeMatch[3] && !rangeMatch[4]) {
+          const endSeif = parseInt(rangeMatch[3], 10);
+          return [{ siman: startSiman, start: startSeif, end: endSeif }];
+        }
+
+        if (rangeMatch[5] && rangeMatch[5].toUpperCase() === 'E') {
+          return [{ siman: startSiman, start: startSeif, end: 'E' }];
+        }
+
+        if (rangeMatch[3] && rangeMatch[4]) {
+          const endSiman = parseInt(rangeMatch[3], 10);
+          const endSeif = rangeMatch[4].toUpperCase() === 'E' ? 'E' : parseInt(rangeMatch[4], 10);
+          const segments = [];
+          for (let s = startSiman; s <= endSiman; s++) {
+            if (s === startSiman && s === endSiman) {
+              segments.push({ siman: s, start: startSeif, end: endSeif });
+            } else if (s === startSiman) {
+              segments.push({ siman: s, start: startSeif, end: 'E' });
+            } else if (s === endSiman) {
+              segments.push({ siman: s, start: 1, end: endSeif });
+            } else {
+              segments.push({ siman: s, start: 1, end: 'E' });
+            }
+          }
+          return segments;
+        }
+
+        return [{ siman: startSiman, start: startSeif, end: startSeif }];
+      }
+
+      function formatSegmentsEnglish(segments) {
+        if (!segments || !segments.length) return 'No Yomi Scheduled';
+        if (segments.length === 1) {
+          const seg = segments[0];
+          if (seg.start === 1 && seg.end === 'E') return `Siman ${seg.siman}`;
+          if (seg.start === seg.end) return `Siman ${seg.siman}:${seg.start}`;
+          return `Siman ${seg.siman}:${seg.start}–${seg.end === 'E' ? 'End' : seg.end}`;
+        }
+        const first = segments[0];
+        const last = segments[segments.length - 1];
+        return `Siman ${first.siman}:${first.start} – ${last.siman}:${last.end === 'E' ? 'End' : last.end}`;
+      }
+
+      function formatSegmentsHebrew(segments) {
+        if (!segments || !segments.length) return 'אין לימוד קבוע';
+        if (segments.length === 1) {
+          const seg = segments[0];
+          const sHeb = toHebrewGematria(seg.siman);
+          if (seg.start === 1 && seg.end === 'E') return `סימן ${sHeb}`;
+          const stHeb = toHebrewGematria(seg.start);
+          if (seg.start === seg.end) return `סימן ${sHeb}:${stHeb}`;
+          const enHeb = seg.end === 'E' ? 'סוף' : toHebrewGematria(seg.end);
+          return `סימן ${sHeb}:${stHeb}–${enHeb}`;
+        }
+        const first = segments[0];
+        const last = segments[segments.length - 1];
+        const fStr = `${toHebrewGematria(first.siman)}:${toHebrewGematria(first.start)}`;
+        const lEnd = last.end === 'E' ? 'סוף' : toHebrewGematria(last.end);
+        const lStr = `${toHebrewGematria(last.siman)}:${lEnd}`;
+        return `סימן ${fStr} – ${lStr}`;
+      }
+
+      const KITZUR_CALENDAR = {"Tishrei": ["133:16-21", "133:22-26", "133:27-134:1", "134:2-6", "134:7-12", "134:13-135:2", "135:3-6", "135:7-12", "135:13-End", "136:1-2", "136:3-End", "137:1-7", "137:8-138:1", "138:2-End", "98:1-7", "98:8-13", "98:14-22", "98:23-32", "98:33-99:2", "99:3-100:4", "100:5-10", "100:11-16", "100:17-End", "1:1-4", "1:5-2:4", "2:5-3:1", "3:2-End", "4:1-5:1", "5:2-8", "5:9-16"], "Cheshvan": ["5:17-6:3", "6:4-9", "6:10-7:End", "8:1-5", "8:6-9:3", "9:4-9", "9:10-13", "9:14-End", "10:1-3", "10:4-12", "10:13-19", "10:20-End", "11:1-11", "11:12-20", "11:21-12:4", "12:5-10", "12:11-13:1", "13:2-14:3", "14:4-End", "15:1-6", "15:7-End", "16:1-End", "17:1-7", "17:8-18:2", "18:3-9", "18:10-14", "18:15-End", "19:1-7", "19:8-10", "19:11-13"], "Kislev": ["19:14-20:7", "20:8-21:2", "21:3-8", "21:9-22:End", "23:1-9", "23:10-15", "23:16-22", "23:23-End", "24:1-6", "24:7-End", "25:1-26:2", "26:3-12", "26:13-21", "26:22-27:End", "28:1-9", "28:10-29:3", "29:4-10", "29:11-17", "29:18-30:3", "30:4-31:1", "31:2-32:1", "32:2-7", "32:8-15", "32:16-22", "139:1-4", "139:5-11", "139:12-19", "139:20-End", "32:23-End", "33:1-6"], "Teves": ["33:7-End", "34:1-4", "34:5-13", "34:14-35:7", "35:8-36:10", "36:11-26", "36:27-37:9", "37:10-38:8", "38:9-39:1", "121:1-5", "39:2-40:4", "40:5-13", "40:14-End", "41:1-7", "41:8-42:5", "42:6-19", "42:20-43:3", "43:4-44:4", "44:5-13", "44:14-45:2", "45:3-8", "45:9-16", "45:17-46:3", "46:4-16", "46:17-29", "46:30-40", "46:41-47:7", "47:8-21", "47:22-48:5"], "Shevat": ["48:6-End", "49:1-6", "49:7-50:2", "50:3-10", "50:11-51:1", "51:2-7", "51:8-End", "52:1-7", "52:8-15", "52:16-53:2", "53:3-54:3", "54:4-55:1", "55:2-56:5", "56:6-57:5", "57:6-58:7", "58:8-59:1", "59:2-8", "59:9-19", "59:20-60:5", "60:6-13", "60:14-61:5", "61:6-62:3", "62:4-14", "62:15-63:1", "63:2-64:End", "65:1-8", "65:9-15", "65:16-22", "65:23-End", "66:1-6"], "Adar": ["66:7-10", "66:11-67:5", "67:6-End", "68:1-7", "68:8-69:1", "69:2-7", "69:8-70:End", "71:1-4", "71:5-72:4", "72:5-10", "140:1-141:3", "141:4-13", "141:14-21", "141:22-142:5", "142:6-End", "72:11-19", "72:20-73:4", "73:5-End", "74:1-75:3", "75:4-9", "75:10-76:4", "76:5-13", "107:1-108:3", "108:4-109:6", "109:7-110:5", "110:6-12", "110:13-111:6", "111:7-13", "111:14-112:4"], "Nissan": ["112:5-113:7", "113:8-114:4", "114:5-12", "114:13-115:3", "115:4-116:4", "116:5-14", "116:15-117:4", "117:5-11", "117:12-118:4", "118:5-8", "118:9-119:2", "119:3-5", "119:6-8", "119:9-End", "120:1-End", "101:1-102:1", "102:2-103:2", "103:3-11", "103:12-104:6", "104:7-End", "105:1-106:End", "76:14-22", "76:23-77:8", "77:9-15", "77:16-End", "78:1-7", "78:8-79:1", "79:2-End", "80:1-8", "80:9-16"], "Iyar": ["80:17-26", "80:27-35", "80:36-45", "80:46-60", "80:61-67", "80:68-76", "80:77-86", "80:87-81:2", "81:3-82:2", "82:3-8", "82:9-83:2", "83:3-84:4", "84:5-15", "84:16-85:3", "85:4-86:5", "86:6-87:6", "87:7-17", "87:18-88:1", "88:2-6", "88:7-14", "88:15-89:3", "89:4-90:4", "90:5-14", "90:15-91:1", "91:2-13", "91:14-92:2", "92:3-End", "93:1-94:2", "94:3-8"], "Sivan": ["94:9-19", "94:20-95:1", "95:2-11", "95:12-End", "96:1-5", "96:6-14", "96:15-97:9", "97:10-End", "143:1-9", "143:10-18", "143:19-144:6", "144:7-145:6", "145:7-20", "145:21-146:End", "147:1-148:End", "149:1-11", "149:12-150:5", "150:6-13", "150:14-151:5", "151:6-152:7", "152:8-End", "153:1-9", "153:10-154:1", "154:2-End", "155:1-6", "155:7-End", "156:1-157:3", "157:4-158:End", "159:1-6", "159:7-160:5"], "Tammuz": ["160:6-161:8", "161:9-17", "161:18-162:5", "162:6-11", "162:12-163:4", "163:5-164:4", "164:5-165:3", "165:4-11", "165:12-166:3", "166:4-167:End", "168:1-5", "168:6-171:1", "171:2-173:1", "173:2-175:3", "175:4-176:7", "176:8-177:8", "121:6-End", "177:9-178:3", "178:4-179:8", "179:9-180:8", "180:9-181:4", "181:5-13", "181:14-182:1", "182:2-11", "182:12-183:3", "183:4-184:5", "184:6-185:4", "185:5-187:End", "188:1-189:5"], "Av": ["189:6-191:End", "122:1-6", "122:7-11", "122:12-123:2", "123:3-124:3", "124:4-11", "124:12-20", "124:21-125:End", "126:1-End", "127:1-10", "127:11-End", "192:1-7", "192:8-193:5", "193:6-End", "194:1-11", "194:12-195:7", "195:8-196:1", "196:2-8", "196:9-19", "196:20-197:5", "197:6-198:3", "198:4-14", "198:15-199:9", "199:10-200:2", "200:3-9", "200:10-202:1", "202:2-8", "202:9-203:2", "203:3-204:5", "204:6-205:3"], "Elul": ["205:4-206:6", "206:7-207:5", "207:6-208:9", "208:10-209:6", "209:7-210:End", "211:1-11", "211:12-212:End", "213:1-214:End", "215:1-216:End", "217:1-219:1", "219:2-7", "219:8-220:4", "220:5-221:2", "221:3-End", "Klalim", "128:1-4", "128:5-11", "128:12-End", "129:1-7", "129:8-13", "129:14-19", "129:20-End", "130:1-End", "131:1-4", "131:5-9", "131:10-16", "131:17-132:End", "133:1-8", "133:9-15"]};
+
+      function normalizeHebMonth(rawMonth) {
+        if (!rawMonth) return '';
+        const m = rawMonth.trim();
+        if (m === 'Tishri' || m === 'Tishrei') return 'Tishrei';
+        if (m === 'Heshvan' || m === 'Cheshvan') return 'Cheshvan';
+        if (m === 'Kislev') return 'Kislev';
+        if (m === 'Tevet' || m === 'Teves') return 'Teves';
+        if (m === 'Shevat' || m === "Sh'vat") return 'Shevat';
+        if (m === 'Adar I' || m === 'Adar 1') return 'Adar I';
+        if (m === 'Adar II' || m === 'Adar 2' || m === 'Adar') return 'Adar';
+        if (m === 'Nisan' || m === 'Nissan') return 'Nissan';
+        if (m === 'Iyyar' || m === 'Iyar') return 'Iyar';
+        if (m === 'Sivan') return 'Sivan';
+        if (m === 'Tamuz' || m === 'Tammuz') return 'Tammuz';
+        if (m === 'Av') return 'Av';
+        if (m === 'Elul') return 'Elul';
+        return m;
+      }
+
+      function getIntlHebrewDate(iso) {
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = new Date(y, m - 1, d, 12, 0, 0);
+        const parts = new Intl.DateTimeFormat('en-u-ca-hebrew', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        }).formatToParts(dt);
+        const day = parseInt(parts.find(p => p.type === 'day')?.value || '1', 10);
+        const monthRaw = parts.find(p => p.type === 'month')?.value || '';
+        const year = parts.find(p => p.type === 'year')?.value || '';
+        const hm = normalizeHebMonth(monthRaw);
+        return {
+          hd: day,
+          hm,
+          hy: year,
+          hebDateEn: `${day} ${hm} ${year}`,
+          hebDateHe: `${toHebrewGematria(day)} ${hm}`
+        };
+      }
+
+      async function fetchHebDate(iso) {
+        try {
+          const url = `https://www.hebcal.com/converter?cfg=json&date=${iso}&g2h=1`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error('Hebcal converter failed');
+          const data = await res.json();
+          const hm = normalizeHebMonth(data.hm);
+          return {
+            hd: data.hd,
+            hm,
+            hy: data.hy,
+            hebDateEn: `${data.hd} ${data.hm} ${data.hy}`,
+            hebDateHe: data.hebrew || ''
+          };
+        } catch (_) {
+          return getIntlHebrewDate(iso);
+        }
+      }
+
+      async function resolveDailyAssignment(iso) {
+        const hDate = await fetchHebDate(iso);
+        const { hd, hm } = hDate;
+
+        // ** Leap year rule: Adar I has no designated limud (review month)
+        if (hm === 'Adar I') {
+          return {
+            ...hDate,
+            isAdarIReview: true,
+            rawAssignment: null,
+            ruleNote: 'During a leap year, Adar I has no designated daily limud — it is used to catch up on missed days or review difficult halachos.'
+          };
+        }
+
+        let rawAssignment = (KITZUR_CALENDAR[hm] && KITZUR_CALENDAR[hm][hd - 1]) || null;
+        let ruleNote = '';
+
+        // * Short Cheshvan / Kislev rules
+        if (hm === 'Cheshvan' && hd === 29) {
+          const nextDay = await fetchHebDate(shiftISODate(iso, 1));
+          if (nextDay.hm !== 'Cheshvan') {
+            rawAssignment = '19:8-13';
+            ruleNote = 'Short Cheshvan (29 days): 19:8–13 are studied together today.';
+          }
+        } else if (hm === 'Kislev' && hd === 29) {
+          const nextDay = await fetchHebDate(shiftISODate(iso, 1));
+          if (nextDay.hm !== 'Kislev') {
+            rawAssignment = '32:23-33:2';
+            ruleNote = 'Short Kislev (29 days): 32:23–33:2 are studied today.';
+          }
+        } else if (hm === 'Teves' && hd === 1) {
+          const prevDay = await fetchHebDate(shiftISODate(iso, -1));
+          if (prevDay.hm === 'Kislev' && prevDay.hd === 29) {
+            rawAssignment = '33:3-End';
+            ruleNote = 'Following a 29-day Kislev: 33:3–End are studied today.';
+          }
+        }
+
+        return {
+          ...hDate,
+          isAdarIReview: false,
+          rawAssignment,
+          ruleNote
+        };
+      }
+
+      async function fetchSiman(simanNum) {
+        if (state.simanCache[simanNum]) return state.simanCache[simanNum];
+        const url = `https://www.sefaria.org/api/texts/Kitzur_Shulchan_Arukh.${simanNum}?lang=bi&commentary=0&context=0`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`Sefaria request failed for Siman ${simanNum}`);
+        const data = await res.json();
+        const normalized = {
+          siman: simanNum,
+          title: data.ref || `Kitzur Shulchan Arukh ${simanNum}`,
+          heTitle: data.heRef || `קיצור שולחן ערוך ${toHebrewGematria(simanNum)}`,
+          he: Array.isArray(data.he) ? data.he : [],
+          text: Array.isArray(data.text) ? data.text : []
+        };
+        state.simanCache[simanNum] = normalized;
+        saveSimanCache();
+        return normalized;
+      }
+
+      function applyThemeAndControls() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+
+        document.querySelectorAll('.layout-btn').forEach(btn => {
+          const active = btn.dataset.layout === state.layout;
+          btn.className = `layout-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${btn.dataset.layout === 'he' ? 'font-hebrew ' : ''}${active ? 'accent-bg shadow-xs' : 'text-muted hover:opacity-80'}`;
+        });
+
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+          const active = btn.dataset.themeBtn === state.theme;
+          btn.className = `theme-btn px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer ${active ? 'accent-bg shadow-xs' : 'text-muted hover:opacity-80'}`;
+        });
+
+        const font = FONT_SIZES[state.fontIdx];
+        document.getElementById('fontSizeLabel').textContent = font.label;
+        document.querySelectorAll('.halacha-he').forEach(el => { el.style.fontSize = font.he; });
+        document.querySelectorAll('.halacha-en').forEach(el => { el.style.fontSize = font.en; });
+      }
+
+      function updateLearnedUI() {
+        const dayCount = Object.values(state.learnedDates).filter(Boolean).length;
+        const seifCount = Object.values(state.seifProgress).filter(Boolean).length;
+        document.getElementById('learnedCountText').textContent = `${dayCount}d • ${seifCount}s`;
+
+        const btn = document.getElementById('markLearnedBtn');
+        const label = document.getElementById('markLearnedLabel');
+        const keys = state.activeSeifKeys || [];
+        const checkedCount = keys.filter(k => Boolean(state.seifProgress[k])).length;
+        const allChecked = keys.length > 0 && checkedCount === keys.length;
+
+        // If on Daily Yomi and all seifim are checked, ensure date is marked learned
+        if (!state.customSiman && keys.length > 0) {
+          if (allChecked && !state.learnedDates[state.currentDate]) {
+            state.learnedDates[state.currentDate] = true;
+            saveLearned();
+          } else if (!allChecked && state.learnedDates[state.currentDate]) {
+            delete state.learnedDates[state.currentDate];
+            saveLearned();
+          }
+        }
+
+        const isCompleted = state.customSiman ? allChecked : (allChecked || Boolean(state.learnedDates[state.currentDate]));
+        btn.classList.remove('hidden');
+
+        if (isCompleted) {
+          btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer shrink-0 bg-emerald-600 text-white shadow-xs';
+          label.textContent = 'Completed';
+        } else if (checkedCount > 0 && keys.length > 0) {
+          btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer shrink-0 accent-soft-bg hover:opacity-85';
+          label.textContent = `Complete (${checkedCount}/${keys.length})`;
+        } else {
+          btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer shrink-0 surface-subtle hover:opacity-85';
+          label.textContent = 'Mark Completed';
+        }
+      }
+
+      function renderSegments(loadedSegments, noticeHtml = '') {
+        const area = document.getElementById('contentArea');
+        const font = FONT_SIZES[state.fontIdx];
+        let html = noticeHtml;
+        const activeKeys = [];
+
+        for (const { segment, data } of loadedSegments) {
+          const maxLen = Math.max(data.he.length, data.text.length);
+          const startIdx = Math.max(0, segment.start - 1);
+          const endIdx = segment.end === 'E' ? maxLen - 1 : Math.min(maxLen - 1, segment.end - 1);
+
+          html += `
+            <div class="surface-card rounded-2xl overflow-hidden shadow-sm">
+              <div class="px-4 sm:px-6 py-3.5 border-b flex items-center justify-between gap-3 surface-subtle" style="border-color: var(--border-color);">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-xs font-bold accent-bg">Siman ${segment.siman}</span>
+                  <span class="text-xs sm:text-sm font-medium text-muted">Seif ${segment.start}${segment.end === segment.start ? '' : '–' + (segment.end === 'E' ? (endIdx + 1) : segment.end)}</span>
+                </div>
+                <div class="font-hebrew text-base sm:text-lg font-bold">
+                  סימן ${toHebrewGematria(segment.siman)}
+                </div>
+              </div>
+              <div class="divide-y" style="border-color: var(--border-color);">
+          `;
+
+          for (let idx = startIdx; idx <= endIdx; idx++) {
+            const seifNum = idx + 1;
+            const seifHeb = toHebrewGematria(seifNum);
+            const seifKey = `${segment.siman}:${seifNum}`;
+            activeKeys.push(seifKey);
+            const isChecked = Boolean(state.seifProgress[seifKey]);
+            const heHtml = sanitizeHTML(data.he[idx] || '<span class="text-muted text-sm">הטקסט העברי אינו זמין לסעיף זה.</span>');
+            const enHtml = sanitizeHTML(data.text[idx] || '<span class="text-muted text-sm italic">English translation is not available for this seif on Sefaria.</span>');
+
+            let gridClass = 'grid grid-cols-2 gap-3 sm:gap-6 items-start';
+            if (state.layout === 'stacked') gridClass = 'flex flex-col gap-4';
+            if (state.layout === 'he' || state.layout === 'en') gridClass = 'block';
+
+            const showHe = state.layout !== 'en';
+            const showEn = state.layout !== 'he';
+
+            html += `
+              <article class="p-4 sm:p-6 transition-colors ${isChecked ? 'opacity-80' : ''}" style="border-color: var(--border-color);">
+                <div class="flex items-center justify-between mb-3">
+                  <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs font-medium ${isChecked ? 'text-emerald-600 dark:text-emerald-400' : 'text-muted'}">
+                    <input type="checkbox" class="seif-check w-4 h-4 rounded accent-emerald-600 cursor-pointer" data-seif-key="${seifKey}" ${isChecked ? 'checked' : ''} />
+                    <span>${isChecked ? 'Completed' : `Check off Seif ${seifNum}`}</span>
+                  </label>
+                  <div class="flex items-center gap-2">
+                    <button type="button" class="flag-seif-btn inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[11px] transition cursor-pointer ${state.flaggedSeifim[seifKey] ? 'text-amber-500 font-semibold' : 'text-muted hover:opacity-80'}" data-flag-key="${seifKey}" title="Flag for review">
+                      <span>${state.flaggedSeifim[seifKey] ? '★' : '☆'}</span>
+                      <span class="hidden sm:inline">${state.flaggedSeifim[seifKey] ? 'Flagged' : 'Review'}</span>
+                    </button>
+                    <span class="text-[11px] text-muted">${segment.siman}:${seifNum}</span>
+                  </div>
+                </div>
+                <div class="${gridClass}">
+                  ${showHe ? `
+                    <div class="min-w-0 ${state.layout === 'side' ? 'order-2' : ''}">
+                      <div class="flex items-start gap-2.5" dir="rtl">
+                        <span class="font-hebrew shrink-0 inline-flex items-center justify-center min-w-[2rem] h-7 px-1.5 rounded-lg text-sm font-bold he-badge mt-1" title="סעיף ${seifHeb}">
+                          ${seifHeb}
+                        </span>
+                        <div class="font-hebrew halacha-he halacha-prose leading-relaxed flex-1" style="font-size: ${font.he}; line-height: 1.85;">
+                          ${heHtml}
+                        </div>
+                      </div>
+                    </div>
+                  ` : ''}
+                  ${showEn ? `
+                    <div class="min-w-0 ${state.layout === 'side' ? 'order-1' : ''}">
+                      <div class="flex items-start gap-3">
+                        <span class="shrink-0 inline-flex items-center justify-center min-w-[1.75rem] h-7 px-1.5 rounded-lg text-xs font-bold accent-soft-bg mt-0.5" title="Seif ${seifNum}">
+                          ${seifNum}
+                        </span>
+                        <div class="halacha-en halacha-prose leading-relaxed flex-1" style="font-size: ${font.en}; line-height: 1.72;">
+                          ${enHtml}
+                        </div>
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+              </article>
+            `;
+          }
+
+          html += `</div></div>`;
+        }
+
+        state.activeSeifKeys = activeKeys;
+        area.innerHTML = html;
+        area.querySelectorAll('.seif-check').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            const key = e.target.dataset.seifKey;
+            if (e.target.checked) {
+              state.seifProgress[key] = true;
+            } else {
+              delete state.seifProgress[key];
+            }
+            saveSeifProgress();
+            const article = e.target.closest('article');
+            if (article) article.classList.toggle('opacity-80', e.target.checked);
+            const lbl = e.target.nextElementSibling;
+            if (lbl) {
+              const num = key.split(':')[1];
+              lbl.textContent = e.target.checked ? 'Completed' : `Check off Seif ${num}`;
+            }
+            const labelWrap = e.target.closest('label');
+            if (labelWrap) {
+              labelWrap.className = `inline-flex items-center gap-2 cursor-pointer select-none text-xs font-medium ${e.target.checked ? 'text-emerald-600 dark:text-emerald-400' : 'text-muted'}`;
+            }
+            updateLearnedUI();
+          });
+        });
+        area.querySelectorAll('.flag-seif-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const key = btn.dataset.flagKey;
+            const next = !state.flaggedSeifim[key];
+            if (next) state.flaggedSeifim[key] = true;
+            else delete state.flaggedSeifim[key];
+            saveFlagged();
+            btn.className = `flag-seif-btn inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[11px] transition cursor-pointer ${next ? 'text-amber-500 font-semibold' : 'text-muted hover:opacity-80'}`;
+            btn.innerHTML = `<span>${next ? '★' : '☆'}</span><span class="hidden sm:inline">${next ? 'Flagged' : 'Review'}</span>`;
+          });
+        });
+        updateLearnedUI();
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function showLoading() {
+        document.getElementById('contentArea').innerHTML = `
+          <div class="surface-card rounded-2xl p-6 space-y-4 animate-pulse">
+            <div class="h-5 w-48 rounded bg-stone-300/40"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-2.5">
+                <div class="h-4 w-full rounded bg-stone-300/40"></div>
+                <div class="h-4 w-5/6 rounded bg-stone-300/40"></div>
+                <div class="h-4 w-4/6 rounded bg-stone-300/40"></div>
+              </div>
+              <div class="space-y-2.5">
+                <div class="h-4 w-full rounded bg-stone-300/40"></div>
+                <div class="h-4 w-5/6 rounded bg-stone-300/40"></div>
+                <div class="h-4 w-4/6 rounded bg-stone-300/40"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      async function loadView() {
+        const todayIso = toISODate(new Date());
+        document.getElementById('gregorianDateLabel').textContent = formatGregorian(state.currentDate);
+        document.getElementById('datePickerInput').value = state.currentDate;
+        document.getElementById('todayBtn').classList.toggle('hidden', state.currentDate === todayIso && !state.customSiman);
+        document.getElementById('customSimanBanner').classList.toggle('hidden', !state.customSiman);
+        document.getElementById('modeSubtitle').textContent = state.customSiman ? 'Custom Siman' : "Today's Yomi";
+
+        updateLearnedUI();
+        showLoading();
+
+        try {
+          let segments = null;
+          let noticeHtml = '';
+
+          if (state.customSiman) {
+            segments = [{ siman: state.customSiman, start: 1, end: 'E' }];
+            document.getElementById('assignmentEn').textContent = `Siman ${state.customSiman}`;
+            document.getElementById('assignmentHe').textContent = `סימן ${toHebrewGematria(state.customSiman)}`;
+          } else {
+            const daily = await resolveDailyAssignment(state.currentDate);
+            state.hebcalData = daily;
+            document.getElementById('hebrewDateEn').textContent = daily.hebDateEn || 'Hebrew Date';
+            document.getElementById('hebrewDateHe').textContent = daily.hebDateHe || '';
+
+            if (daily.isAdarIReview) {
+              document.getElementById('assignmentEn').textContent = 'Adar I — Review Month';
+              document.getElementById('assignmentHe').textContent = 'אדר א׳ — חזרה';
+              document.getElementById('contentArea').innerHTML = `
+                <div class="surface-card rounded-2xl p-6 space-y-4">
+                  <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl accent-soft-bg flex items-center justify-center shrink-0">
+                      <i data-lucide="calendar-plus" class="w-5 h-5"></i>
+                    </div>
+                    <div class="space-y-1.5">
+                      <h3 class="text-base font-semibold">Adar I (${daily.hebDateEn}) — Review &amp; Catch-Up</h3>
+                      <p class="text-sm text-muted leading-relaxed">
+                        <strong>No designated limud today.</strong> During a Hebrew leap year, the 30 days of <strong>Adar I</strong> are intentionally left open to catch up on missed days or review difficult halachos for better understanding. The daily schedule resumes on <strong>1 Adar II</strong> (Siman 66:7–10).
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-2.5 pt-1">
+                    <button id="loadBerachosTrackBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold accent-bg cursor-pointer hover:opacity-90 transition">
+                      Review Siman 14 (Berachos &amp; Tefillah)
+                    </button>
+                    <button id="emptyJumpBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium surface-subtle cursor-pointer hover:opacity-80 transition">
+                      Browse Any Siman
+                    </button>
+                  </div>
+                </div>
+              `;
+              if (window.lucide) window.lucide.createIcons();
+              document.getElementById('loadBerachosTrackBtn')?.addEventListener('click', () => {
+                state.customSiman = 14;
+                loadView();
+              });
+              document.getElementById('emptyJumpBtn')?.addEventListener('click', openJumpModal);
+              return;
+            }
+
+            if (daily.rawAssignment === 'Klalim') {
+              document.getElementById('assignmentEn').textContent = 'Klalim (General Principles)';
+              document.getElementById('assignmentHe').textContent = 'כללים';
+              document.getElementById('contentArea').innerHTML = `
+                <div class="surface-card rounded-2xl p-6 space-y-4">
+                  <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl accent-soft-bg flex items-center justify-center shrink-0">
+                      <i data-lucide="book-open" class="w-5 h-5"></i>
+                    </div>
+                    <div class="space-y-1.5">
+                      <h3 class="text-base font-semibold">15 Elul — Klalim (General Principles)</h3>
+                      <p class="text-sm text-muted leading-relaxed">
+                        Today's schedule covers the <strong>Klalim</strong> (General Halachic Principles) printed at the end of the Kitzur Shulchan Aruch following Siman 221.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-2.5 pt-1">
+                    <button id="loadSiman221Btn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold accent-bg cursor-pointer hover:opacity-90 transition">
+                      Read Siman 221
+                    </button>
+                    <button id="emptyJumpBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium surface-subtle cursor-pointer hover:opacity-80 transition">
+                      Browse Any Siman
+                    </button>
+                  </div>
+                </div>
+              `;
+              if (window.lucide) window.lucide.createIcons();
+              document.getElementById('loadSiman221Btn')?.addEventListener('click', () => {
+                state.customSiman = 221;
+                loadView();
+              });
+              document.getElementById('emptyJumpBtn')?.addEventListener('click', openJumpModal);
+              return;
+            }
+
+            if (daily.ruleNote) {
+              noticeHtml = `
+                <div class="surface-subtle rounded-2xl px-4 py-3 flex items-center gap-2.5 text-xs sm:text-sm">
+                  <i data-lucide="info" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+                  <span>${daily.ruleNote}</span>
+                </div>
+              `;
+            }
+
+            segments = parseAssignment(daily.rawAssignment);
+            document.getElementById('assignmentEn').textContent = formatSegmentsEnglish(segments);
+            document.getElementById('assignmentHe').textContent = formatSegmentsHebrew(segments);
+          }
+
+          const loadedSegments = await Promise.all(
+            segments.map(async seg => ({
+              segment: seg,
+              data: await fetchSiman(seg.siman)
+            }))
+          );
+
+          state.lastLoadedSegments = loadedSegments;
+          renderSegments(loadedSegments, noticeHtml);
+        } catch (err) {
+          document.getElementById('assignmentEn').textContent = 'Siman 1:1–3 (Offline Preview)';
+          document.getElementById('assignmentHe').textContent = 'סימן א׳:א׳–ג׳';
+          const fallbackNotice = `
+            <div class="surface-subtle rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="wifi-off" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                <span>Could not reach Hebcal/Sefaria right now. Showing Siman 1 preview.</span>
+              </div>
+              <button id="retryLoadBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold accent-bg cursor-pointer shrink-0">Retry Live Fetch</button>
+            </div>
+          `;
+          const fallbackLoaded = [{ segment: { siman: 1, start: 1, end: 3 }, data: FALLBACK_SIMAN_1 }];
+          state.lastLoadedSegments = fallbackLoaded;
+          renderSegments(fallbackLoaded, fallbackNotice);
+          document.getElementById('retryLoadBtn')?.addEventListener('click', loadView);
+        }
+      }
+
+
+      function getSyncAssignmentForDate(iso) {
+        const hDate = getIntlHebrewDate(iso);
+        if (hDate.hm === 'Adar I') return { ...hDate, isAdarIReview: true, rawAssignment: null };
+        const rawAssignment = (KITZUR_CALENDAR[hDate.hm] && KITZUR_CALENDAR[hDate.hm][hDate.hd - 1]) || null;
+        return { ...hDate, isAdarIReview: false, rawAssignment };
+      }
+
+      function computeStreak() {
+        const today = toISODate(new Date());
+        let streak = 0;
+        let cursor = state.learnedDates[today] ? today : shiftISODate(today, -1);
+        for (let i = 0; i < 365; i++) {
+          const info = getSyncAssignmentForDate(cursor);
+          if (info.isAdarIReview) {
+            cursor = shiftISODate(cursor, -1);
+            continue;
+          }
+          if (state.learnedDates[cursor]) {
+            streak += 1;
+            cursor = shiftISODate(cursor, -1);
+          } else {
+            break;
+          }
+        }
+        return streak;
+      }
+
+      function getDayStatus(iso) {
+        const info = getSyncAssignmentForDate(iso);
+        if (info.isAdarIReview) return { status: 'review', info };
+        if (state.learnedDates[iso]) return { status: 'done', info };
+        const segs = parseAssignment(info.rawAssignment);
+        if (segs && segs.length) {
+          // Check if any seif in the starting siman range is checked
+          const first = segs[0];
+          const endCheck = first.end === 'E' ? first.start + 10 : first.end;
+          for (let sf = first.start; sf <= endCheck; sf++) {
+            if (state.seifProgress[`${first.siman}:${sf}`]) {
+              return { status: 'partial', info };
+            }
+          }
+        }
+        return { status: 'missed', info };
+      }
+
+      function toggleDayLearnedFromModal(iso) {
+        const next = !state.learnedDates[iso];
+        if (next) state.learnedDates[iso] = true;
+        else delete state.learnedDates[iso];
+        saveLearned();
+
+        // Sync seifim if toggling the currently viewed Daily Yomi date
+        if (!state.customSiman && iso === state.currentDate && state.activeSeifKeys.length) {
+          for (const k of state.activeSeifKeys) {
+            if (next) state.seifProgress[k] = true;
+            else delete state.seifProgress[k];
+          }
+          saveSeifProgress();
+          if (state.lastLoadedSegments) renderSegments(state.lastLoadedSegments);
+        } else {
+          updateLearnedUI();
+        }
+      }
+
+      function renderProgressModal() {
+        const body = document.getElementById('progressModalBody');
+        const dayCount = Object.values(state.learnedDates).filter(Boolean).length;
+        const seifKeys = Object.keys(state.seifProgress).filter(k => state.seifProgress[k]);
+        const flaggedKeys = Object.keys(state.flaggedSeifim).filter(k => state.flaggedSeifim[k]).sort((a, b) => {
+          const [sa, fa] = a.split(':').map(Number);
+          const [sb, fb] = b.split(':').map(Number);
+          return sa !== sb ? sa - sb : fa - fb;
+        });
+        const streak = computeStreak();
+        const today = new Date();
+        const todayIso = toISODate(today);
+
+        let calendarHtml = '';
+        if (state.progressMode === 'month' || state.progressMode === 'checklist') {
+          const target = new Date(today.getFullYear(), today.getMonth() + state.progressMonthOffset, 1);
+          const year = target.getFullYear();
+          const month = target.getMonth();
+          const monthLabel = target.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+          const firstDow = target.getDay();
+          const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+          const monthNavHtml = `
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5">
+                <button id="progPrevMonthBtn" type="button" class="w-7 h-7 rounded-lg surface-subtle flex items-center justify-center cursor-pointer hover:opacity-80" aria-label="Previous month">‹</button>
+                <span class="text-xs sm:text-sm font-semibold min-w-[8.5rem] text-center">${monthLabel}</span>
+                <button id="progNextMonthBtn" type="button" ${state.progressMonthOffset >= 0 ? 'disabled' : ''} class="w-7 h-7 rounded-lg surface-subtle flex items-center justify-center ${state.progressMonthOffset >= 0 ? 'opacity-35 cursor-default' : 'cursor-pointer hover:opacity-80'}" aria-label="Next month">›</button>
+              </div>
+              ${state.progressMode === 'month' ? `
+                <div class="inline-flex items-center p-0.5 rounded-lg surface-subtle text-[11px]">
+                  <button id="tapCheckBtn" type="button" class="px-2 py-0.5 rounded-md font-medium cursor-pointer ${state.progressTapMode === 'check' ? 'bg-emerald-600 text-white' : 'text-muted'}">Tap: Check Off</button>
+                  <button id="tapOpenBtn" type="button" class="px-2 py-0.5 rounded-md font-medium cursor-pointer ${state.progressTapMode === 'open' ? 'accent-bg' : 'text-muted'}">Tap: Open Day</button>
+                </div>
+              ` : `
+                <span class="text-[11px] text-muted">Tap checkboxes to catch up fast</span>
+              `}
+            </div>
+          `;
+
+          if (state.progressMode === 'month') {
+            const cells = [];
+            for (let pad = 0; pad < firstDow; pad++) cells.push('<div></div>');
+            for (let d = 1; d <= daysInMonth; d++) {
+              const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+              const isFuture = iso > todayIso;
+              const { status, info } = getDayStatus(iso);
+              let cls = 'surface-subtle text-muted';
+              let badge = '';
+              if (isFuture) {
+                cls = 'opacity-35 surface-subtle text-muted';
+              } else if (status === 'done') {
+                cls = 'bg-emerald-500/20 border border-emerald-500/50 text-emerald-700 dark:text-emerald-300 font-semibold';
+                badge = '✓';
+              } else if (status === 'partial') {
+                cls = 'bg-amber-500/20 border border-amber-500/50 text-amber-700 dark:text-amber-300 font-semibold';
+                badge = '•';
+              } else if (status === 'review') {
+                cls = 'accent-soft-bg opacity-75';
+                badge = '★';
+              }
+              const isToday = iso === todayIso;
+              const titleText = `${iso} (${info.hd} ${info.hm}): ${info.isAdarIReview ? 'Adar I Review' : (info.rawAssignment || '—')}`;
+              cells.push(`
+                <button type="button" data-jump-date="${iso}" ${isFuture ? 'disabled' : ''} title="${titleText}"
+                  class="prog-date-btn h-10 rounded-xl flex flex-col items-center justify-center text-xs transition ${isFuture ? 'cursor-default' : 'cursor-pointer hover:opacity-80'} ${cls} ${isToday ? 'ring-2 ring-offset-1 ring-sky-400' : ''}">
+                  <span>${d}</span>
+                  <span class="text-[9px] leading-none">${badge || '&nbsp;'}</span>
+                </button>
+              `);
+            }
+
+            calendarHtml = `
+              ${monthNavHtml}
+              <div class="grid grid-cols-7 gap-1.5 text-center text-[10px] font-semibold text-muted pb-0.5">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Shab</span>
+              </div>
+              <div class="grid grid-cols-7 gap-1.5">${cells.join('')}</div>
+              <div class="flex items-center justify-between text-[11px] text-muted pt-0.5">
+                <span>${state.progressTapMode === 'check' ? 'Tap any day above to check/uncheck it right here.' : 'Tap any day above to open its halachos.'}</span>
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-emerald-500/40 inline-block"></span>Done</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-amber-500/40 inline-block"></span>Partial</span>
+                </div>
+              </div>
+            `;
+          } else {
+            // Checklist mode: PDF-style scrollable list for same-screen multi-day check-off
+            const rows = [];
+            for (let d = 1; d <= daysInMonth; d++) {
+              const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+              const isFuture = iso > todayIso;
+              if (isFuture) continue;
+              const { status, info } = getDayStatus(iso);
+              const isDone = status === 'done';
+              const dtObj = new Date(year, month, d);
+              const shortDate = dtObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+              const assignText = info.isAdarIReview ? 'Adar I Review' : (info.rawAssignment || '—');
+              rows.push(`
+                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl surface-subtle ${isDone ? 'opacity-80' : ''}">
+                  <label class="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer select-none">
+                    <input type="checkbox" class="checklist-day-cb w-4 h-4 rounded accent-emerald-600 cursor-pointer shrink-0" data-check-date="${iso}" ${isDone ? 'checked' : ''} />
+                    <div class="min-w-0 flex-1">
+                      <div class="text-xs font-semibold truncate ${isDone ? 'line-through text-muted' : ''}">${shortDate} • <span class="font-normal text-muted">${info.hd} ${info.hm}</span></div>
+                      <div class="text-[11px] font-medium" style="color: var(--accent);">${assignText}${status === 'partial' ? ' <span class="text-amber-500">(partial)</span>' : ''}</div>
+                    </div>
+                  </label>
+                  <button type="button" data-open-date="${iso}" class="checklist-open-btn shrink-0 px-2 py-1 rounded-lg text-[11px] font-medium surface-card hover:opacity-80 cursor-pointer">Open →</button>
+                </div>
+              `);
+            }
+            calendarHtml = `
+              ${monthNavHtml}
+              <div class="space-y-1.5 max-h-64 overflow-y-auto pr-1">
+                ${rows.length ? rows.reverse().join('') : '<p class="text-xs text-muted p-3 surface-subtle rounded-xl">No past days in this month yet.</p>'}
+              </div>
+            `;
+          }
+        } else {
+          // 52-week Year-at-a-Glance heatmap
+          const daysToSat = 6 - today.getDay();
+          const endIso = shiftISODate(todayIso, daysToSat);
+          const startIso = shiftISODate(endIso, -(52 * 7 - 1));
+          const cols = [];
+          for (let w = 0; w < 52; w++) {
+            const weekCells = [];
+            for (let dow = 0; dow < 7; dow++) {
+              const iso = shiftISODate(startIso, w * 7 + dow);
+              const isFuture = iso > todayIso;
+              const { status, info } = getDayStatus(iso);
+              let bg = 'surface-subtle';
+              if (isFuture) bg = 'opacity-25 surface-subtle';
+              else if (status === 'done') bg = 'bg-emerald-500';
+              else if (status === 'partial') bg = 'bg-amber-400';
+              else if (status === 'review') bg = 'bg-sky-400/50';
+              const titleText = `${iso} (${info.hd} ${info.hm}): ${info.isAdarIReview ? 'Adar I Review' : (info.rawAssignment || '—')}`;
+              weekCells.push(`<button type="button" data-jump-date="${iso}" ${isFuture ? 'disabled' : ''} title="${titleText}" class="prog-date-btn w-2.5 h-2.5 rounded-[2px] ${bg} ${isFuture ? '' : 'cursor-pointer hover:ring-1 hover:ring-sky-400'}"></button>`);
+            }
+            cols.push(`<div class="flex flex-col gap-1">${weekCells.join('')}</div>`);
+          }
+          calendarHtml = `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-[11px] text-muted">
+                <span>Past 12 Months (Tap any square to open)</span>
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-500 inline-block"></span>Done</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-amber-400 inline-block"></span>Partial</span>
+                </div>
+              </div>
+              <div class="overflow-x-auto pb-1">
+                <div class="inline-flex gap-1">${cols.join('')}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        const simanMap = {};
+        for (const k of seifKeys) {
+          const [sim] = k.split(':');
+          simanMap[sim] = (simanMap[sim] || 0) + 1;
+        }
+        const activeSimanim = Object.keys(simanMap).sort((a, b) => Number(a) - Number(b));
+
+        body.innerHTML = `
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="surface-subtle rounded-xl p-3 text-center">
+              <div class="text-lg sm:text-xl font-bold">${dayCount}</div>
+              <div class="text-[11px] text-muted">Days Completed</div>
+            </div>
+            <div class="surface-subtle rounded-xl p-3 text-center">
+              <div class="text-lg sm:text-xl font-bold">${streak}</div>
+              <div class="text-[11px] text-muted">Day Streak</div>
+            </div>
+            <div class="surface-subtle rounded-xl p-3 text-center">
+              <div class="text-lg sm:text-xl font-bold">${seifKeys.length}</div>
+              <div class="text-[11px] text-muted">Seifim Checked</div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-muted">Calendar &amp; Catch-Up</span>
+              <div class="inline-flex p-0.5 rounded-lg surface-subtle">
+                <button id="progModeMonthBtn" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-medium cursor-pointer ${state.progressMode === 'month' ? 'accent-bg' : 'text-muted'}">Month</button>
+                <button id="progModeChecklistBtn" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-medium cursor-pointer ${state.progressMode === 'checklist' ? 'accent-bg' : 'text-muted'}">Checklist</button>
+                <button id="progModeYearBtn" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-medium cursor-pointer ${state.progressMode === 'year' ? 'accent-bg' : 'text-muted'}">Year</button>
+              </div>
+            </div>
+            ${calendarHtml}
+          </div>
+
+          ${flaggedKeys.length ? `
+            <div class="space-y-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-muted">Flagged for Review (★)</span>
+              <div class="flex flex-wrap gap-1.5">
+                ${flaggedKeys.map(k => `
+                  <button type="button" data-prog-siman="${k.split(':')[0]}" class="prog-siman-btn px-2.5 py-1.5 rounded-lg text-xs font-medium surface-subtle hover:opacity-80 transition cursor-pointer">
+                    <span class="text-amber-500">★</span> Siman ${k}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="space-y-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-muted">Simanim with Checked Seifim</span>
+            ${activeSimanim.length ? `
+              <div class="flex flex-wrap gap-1.5">
+                ${activeSimanim.map(sim => `
+                  <button type="button" data-prog-siman="${sim}" class="prog-siman-btn px-2.5 py-1.5 rounded-lg text-xs font-medium surface-subtle hover:opacity-80 transition cursor-pointer">
+                    Siman ${sim} <span class="text-muted">(${simanMap[sim]})</span>
+                  </button>
+                `).join('')}
+              </div>
+            ` : `<p class="text-xs text-muted surface-subtle rounded-xl p-3">No individual Seifim checked off yet. Check off any Seif as you read to track your progress here.</p>`}
+          </div>
+        `;
+
+        document.getElementById('progModeMonthBtn')?.addEventListener('click', () => {
+          state.progressMode = 'month';
+          renderProgressModal();
+        });
+        document.getElementById('progModeChecklistBtn')?.addEventListener('click', () => {
+          state.progressMode = 'checklist';
+          renderProgressModal();
+        });
+        document.getElementById('progModeYearBtn')?.addEventListener('click', () => {
+          state.progressMode = 'year';
+          renderProgressModal();
+        });
+        document.getElementById('tapCheckBtn')?.addEventListener('click', () => {
+          state.progressTapMode = 'check';
+          renderProgressModal();
+        });
+        document.getElementById('tapOpenBtn')?.addEventListener('click', () => {
+          state.progressTapMode = 'open';
+          renderProgressModal();
+        });
+        document.getElementById('progPrevMonthBtn')?.addEventListener('click', () => {
+          state.progressMonthOffset -= 1;
+          renderProgressModal();
+        });
+        document.getElementById('progNextMonthBtn')?.addEventListener('click', () => {
+          if (state.progressMonthOffset < 0) {
+            state.progressMonthOffset += 1;
+            renderProgressModal();
+          }
+        });
+
+        body.querySelectorAll('.prog-date-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const dt = btn.dataset.jumpDate;
+            if (!dt) return;
+            if (state.progressMode === 'month' && state.progressTapMode === 'check') {
+              toggleDayLearnedFromModal(dt);
+              renderProgressModal();
+              return;
+            }
+            state.customSiman = null;
+            state.currentDate = dt;
+            document.getElementById('progressModal').classList.add('hidden');
+            loadView();
+          });
+        });
+
+        body.querySelectorAll('.checklist-day-cb').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            const dt = e.target.dataset.checkDate;
+            if (!dt) return;
+            toggleDayLearnedFromModal(dt);
+            renderProgressModal();
+          });
+        });
+
+        body.querySelectorAll('.checklist-open-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const dt = btn.dataset.openDate;
+            if (!dt) return;
+            state.customSiman = null;
+            state.currentDate = dt;
+            document.getElementById('progressModal').classList.add('hidden');
+            loadView();
+          });
+        });
+
+        body.querySelectorAll('.prog-siman-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.customSiman = parseInt(btn.dataset.progSiman, 10);
+            document.getElementById('progressModal').classList.add('hidden');
+            loadView();
+          });
+        });
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.add('hidden'), 2200);
+      }
+
+      const SUPER_TOC = [
+        {
+          category: 'Morning, Prayer & Synagogue',
+          topics: [
+            { title: 'Waking Up & Morning Conduct', siman: 1, range: '1', keywords: 'waking morning modeh ani rising' },
+            { title: 'Morning Netilas Yadayim & Dressing', siman: 2, range: '2–3', keywords: 'washing hands morning netilas yadayim dressing modesty' },
+            { title: 'Bathroom, Asher Yatzar & Cleanliness', siman: 4, range: '4–5', keywords: 'bathroom asher yatzar cleanliness' },
+            { title: 'Morning Berachos & Tzitzis / Tallis', siman: 6, range: '6–9', keywords: 'berachos morning blessings tzitzis tallis fringes' },
+            { title: 'Tefillin & Mezuzah', siman: 10, range: '10–11', keywords: 'tefillin mezuzah doorpost' },
+            { title: 'Synagogue, Minyan & Pesukei D\'Zimra', siman: 12, range: '12–16', keywords: 'shul synagogue minyan pesukei dzimra kaddish' },
+            { title: 'Shema & Shemoneh Esrei (Amidah)', siman: 17, range: '17–20', keywords: 'shema amidah shemoneh esrei prayer davening' },
+            { title: 'Torah Reading, Tachanun & Weekday Prayers', siman: 21, range: '21–27', keywords: 'torah reading tachanun mincha maariv ashrei' },
+            { title: 'Honoring Sefarim & Torah Scrolls', siman: 28, range: '28', keywords: 'sefer torah books sefarim honor' }
+          ]
+        },
+        {
+          category: 'Charity (Tzedakah), Ethics & Business',
+          topics: [
+            { title: 'Character Traits, Anger & Lashon Hara', siman: 29, range: '29–30', keywords: 'ethics character anger lashon hara gossip speech' },
+            { title: 'Health, Diet & Bodily Care', siman: 32, range: '32', keywords: 'health medicine eating diet sleep' },
+            { title: 'Tzedakah (Charity) & Helping the Poor', siman: 34, range: '34', keywords: 'charity tzedakah poor giving maaser' },
+            { title: 'Honesty in Business, Weights & Theft', siman: 62, range: '62–64', keywords: 'business honesty stealing theft weights measures' },
+            { title: 'Loans, Ribbis (Interest) & Lost Objects', siman: 65, range: '65–66', keywords: 'loans ribbis interest lost object hashavas aveidah' },
+            { title: 'Oaths, Vows (Nedarim) & Courts', siman: 67, range: '67–68', keywords: 'vows nedarim oaths' }
+          ]
+        },
+        {
+          category: 'Kosher Food, Kitchen & Berachos',
+          topics: [
+            { title: 'Kosher Meat, Shechita & Salting (Melicha)', siman: 36, range: '36', keywords: 'kosher meat shechita slaughtering salting melicha blood' },
+            { title: 'Tevilas Keilim (Immersion of Utensils) & Challah', siman: 37, range: '35, 37', keywords: 'kosher tevilas keilim immersion vessels dishes challah' },
+            { title: 'Non-Jewish Food (Bishul Akum, Pas, Chalav)', siman: 38, range: '38', keywords: 'kosher bishul akum pas yisrael chalav yisrael dairy' },
+            { title: 'Bread, Netilas Yadayim & Birchas HaMazon', siman: 40, range: '40–45', keywords: 'bread netilas yadayim washing hands hamotzi birchas hamazon bentching' },
+            { title: 'Basar b\'Chalav (Meat & Milk) & Kashering', siman: 46, range: '46–47', keywords: 'kosher meat milk basar bchalav fleishig milchig kashering' },
+            { title: 'Berachos on Food, Drinks & After-Blessings', siman: 48, range: '48–58', keywords: 'berachos blessings food shehakol mezonos borei nefashos' },
+            { title: 'Berachos on Sights, Scents & Special Events', siman: 59, range: '59–61', keywords: 'berachos thunder rainbow shehecheyanu scents' }
+          ]
+        },
+        {
+          category: 'Shabbos',
+          topics: [
+            { title: 'Shabbos Preparations & Lighting Candles', siman: 72, range: '72–75', keywords: 'shabbos shabbat preparations candle lighting hadlakas neiros' },
+            { title: 'Kiddush, Shabbos Meals & Challah', siman: 77, range: '76–77', keywords: 'shabbos shabbat kiddush meals wine' },
+            { title: '39 Melachos: Cooking, Heating & Forbidden Work', siman: 80, range: '80–87', keywords: 'shabbos shabbat melachos cooking bishul electricity fire' },
+            { title: 'Muktzeh, Carrying & Eruvin', siman: 88, range: '88, 94–95', keywords: 'shabbos shabbat muktzeh carrying eruv' },
+            { title: 'Illness & Pikuach Nefesh on Shabbos', siman: 91, range: '91–92', keywords: 'shabbos shabbat illness medicine pikuach nefesh doctor' },
+            { title: 'Havdalah & Motzei Shabbos', siman: 96, range: '96', keywords: 'shabbos shabbat havdalah candle spices' }
+          ]
+        },
+        {
+          category: 'Holidays (Yomim Tovim) & Fast Days',
+          topics: [
+            { title: 'Rosh Chodesh', siman: 97, range: '97', keywords: 'rosh chodesh new month hallel musaf' },
+            { title: 'Yom Tov & Chol HaMoed', siman: 98, range: '98–106', keywords: 'yom tov chol hamoed festival cooking eruv tavshilin' },
+            { title: 'Pesach: Chametz, Matzah & the Seder', siman: 109, range: '109–120', keywords: 'pesach passover chametz bedikas chametz matzah seder maror' },
+            { title: 'Fast Days, Three Weeks & Tisha B\'Av', siman: 121, range: '121–127', keywords: 'fast days tisha bav three weeks nine days mourning' },
+            { title: 'Elul, Rosh Hashanah & Shofar', siman: 128, range: '128–130', keywords: 'rosh hashana shofar elul selichos high holidays' },
+            { title: 'Yom Kippur & Kaparos', siman: 131, range: '131–133', keywords: 'yom kippur fast atonement kaparos kol nidrei' },
+            { title: 'Sukkos, Lulav, Esrog & Simchas Torah', siman: 134, range: '134–138', keywords: 'sukkos sukkah lulav esrog arba minim hoshana rabbah simchas torah' },
+            { title: 'Chanukah & Menorah Lighting', siman: 139, range: '139', keywords: 'chanukah hanukkah menorah candles oil' },
+            { title: 'Purim, Megillah & Mishloach Manos', siman: 141, range: '140–142', keywords: 'purim megillah mishloach manos matanos laevyonim' }
+          ]
+        },
+        {
+          category: 'Family, Lifecycle & Mourning',
+          topics: [
+            { title: 'Honoring Parents & Teachers', siman: 143, range: '143–144', keywords: 'parents kibbud av vaem teachers respect' },
+            { title: 'Marriage, Chuppah & Family Purity', siman: 145, range: '145–162', keywords: 'marriage wedding chuppah family purity mikvah' },
+            { title: 'Bris Milah & Pidyon HaBen', siman: 163, range: '163–164', keywords: 'bris milah circumcision pidyon haben' },
+            { title: 'Visiting the Sick (Bikur Cholim) & End of Life', siman: 192, range: '192–196', keywords: 'sick bikur cholim visiting hospital' },
+            { title: 'Mourning, Shiva, Kaddish & Yahrzeit', siman: 197, range: '197–221', keywords: 'mourning shiva aveilus kaddish yahrzeit burial funeral' }
+          ]
+        }
+      ];
+
+      function renderTOC(query = '') {
+        const container = document.getElementById('tocContainer');
+        const q = query.trim().toLowerCase();
+        document.getElementById('clearSearchBtn').classList.toggle('hidden', !q);
+
+        if (q) {
+          const matches = [];
+          for (const cat of SUPER_TOC) {
+            for (const t of cat.topics) {
+              const hay = `${cat.category} ${t.title} ${t.range} ${t.keywords} siman ${t.siman}`.toLowerCase();
+              if (hay.includes(q)) {
+                matches.push({ ...t, category: cat.category });
+              }
+            }
+          }
+          if (!matches.length) {
+            const num = parseInt(q, 10);
+            container.innerHTML = `
+              <div class="surface-subtle rounded-xl p-4 text-center space-y-2">
+                <p class="text-sm text-muted">No matching topic found for "<strong>${q.replace(/</g, '&lt;')}</strong>".</p>
+                ${num >= 1 && num <= 221 ? `<button type="button" data-toc-siman="${num}" class="toc-siman-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold accent-bg cursor-pointer">Open Siman ${num}</button>` : ''}
+              </div>
+            `;
+          } else {
+            container.innerHTML = `
+              <div class="text-xs font-medium text-muted px-1">${matches.length} matching topic${matches.length === 1 ? '' : 's'}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${matches.map(m => `
+                  <button type="button" data-toc-siman="${m.siman}" class="toc-siman-btn text-left p-3 rounded-xl surface-subtle hover:opacity-85 transition cursor-pointer flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold truncate">${m.title}</div>
+                      <div class="text-[11px] text-muted truncate mt-0.5">${m.category}</div>
+                    </div>
+                    <span class="shrink-0 px-2 py-0.5 rounded-md text-[11px] font-bold accent-soft-bg">Siman ${m.range}</span>
+                  </button>
+                `).join('')}
+              </div>
+            `;
+          }
+        } else {
+          container.innerHTML = SUPER_TOC.map((cat, idx) => `
+            <details ${idx === 0 ? 'open' : ''} class="surface-subtle rounded-xl overflow-hidden">
+              <summary class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer flex items-center justify-between select-none list-none">
+                <span>${cat.category}</span>
+                <span class="text-[11px] font-normal text-muted">${cat.topics.length} topics</span>
+              </summary>
+              <div class="px-3 pb-3 pt-1 grid grid-cols-1 sm:grid-cols-2 gap-1.5 border-t" style="border-color: var(--border-color);">
+                ${cat.topics.map(t => `
+                  <button type="button" data-toc-siman="${t.siman}" class="toc-siman-btn text-left px-2.5 py-2 rounded-lg surface-card hover:opacity-85 transition cursor-pointer flex items-center justify-between gap-2">
+                    <span class="text-xs font-medium truncate">${t.title}</span>
+                    <span class="shrink-0 text-[11px] font-bold px-1.5 py-0.5 rounded accent-soft-bg">${t.range}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </details>
+          `).join('');
+        }
+
+        container.querySelectorAll('.toc-siman-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.customSiman = parseInt(btn.dataset.tocSiman, 10);
+            document.getElementById('jumpModal').classList.add('hidden');
+            loadView();
+          });
+        });
+      }
+
+      function openJumpModal() {
+        document.getElementById('jumpModal').classList.remove('hidden');
+        renderTOC(document.getElementById('topicSearchInput').value);
+        document.getElementById('topicSearchInput').focus();
+      }
+
+      document.getElementById('prevDayBtn').addEventListener('click', () => {
+        state.customSiman = null;
+        state.currentDate = shiftISODate(state.currentDate, -1);
+        loadView();
+      });
+
+      document.getElementById('nextDayBtn').addEventListener('click', () => {
+        state.customSiman = null;
+        state.currentDate = shiftISODate(state.currentDate, 1);
+        loadView();
+      });
+
+      document.getElementById('todayBtn').addEventListener('click', () => {
+        state.customSiman = null;
+        state.currentDate = toISODate(new Date());
+        loadView();
+      });
+
+      document.getElementById('returnToDailyBtn').addEventListener('click', () => {
+        state.customSiman = null;
+        loadView();
+      });
+
+      document.getElementById('datePickerInput').addEventListener('change', (e) => {
+        if (e.target.value) {
+          state.customSiman = null;
+          state.currentDate = e.target.value;
+          loadView();
+        }
+      });
+
+      document.getElementById('markLearnedBtn').addEventListener('click', () => {
+        const keys = state.activeSeifKeys || [];
+        const allChecked = keys.length > 0 && keys.every(k => Boolean(state.seifProgress[k]));
+        const markComplete = keys.length > 0 ? !allChecked : !state.learnedDates[state.currentDate];
+
+        for (const k of keys) {
+          if (markComplete) state.seifProgress[k] = true;
+          else delete state.seifProgress[k];
+        }
+        saveSeifProgress();
+
+        if (!state.customSiman) {
+          if (markComplete) state.learnedDates[state.currentDate] = true;
+          else delete state.learnedDates[state.currentDate];
+          saveLearned();
+        }
+
+        if (state.lastLoadedSegments) {
+          renderSegments(state.lastLoadedSegments);
+        } else {
+          updateLearnedUI();
+        }
+        if (markComplete) showToast(state.customSiman ? 'Siman marked completed!' : 'Daily Yomi completed!');
+      });
+
+      document.querySelectorAll('.layout-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.layout = btn.dataset.layout;
+          savePrefs();
+    
+      // Keyboard ArrowLeft / ArrowRight day navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+        const anyModalOpen = ['jumpModal', 'rulesModal', 'settingsModal', 'progressModal'].some(
+          id => !document.getElementById(id).classList.contains('hidden')
+        );
+        if (anyModalOpen) return;
+        if (e.key === 'ArrowLeft') {
+          state.customSiman = null;
+          state.currentDate = shiftISODate(state.currentDate, -1);
+          loadView();
+        } else if (e.key === 'ArrowRight') {
+          state.customSiman = null;
+          state.currentDate = shiftISODate(state.currentDate, 1);
+          loadView();
+        }
+      });
+
+      // Touch swipe left / right on main reading area
+      let touchStartX = 0;
+      let touchStartY = 0;
+      const mainEl = document.querySelector('main');
+      mainEl.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      mainEl.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+          state.customSiman = null;
+          state.currentDate = shiftISODate(state.currentDate, dx > 0 ? -1 : 1);
+          loadView();
+        }
+      }, { passive: true });
+
+
+      function syncReminderUI() {
+        const toggle = document.getElementById('reminderToggle');
+        const timeInput = document.getElementById('reminderTimeInput');
+        const statusLbl = document.getElementById('reminderStatusLabel');
+        if (toggle) toggle.checked = state.reminder.enabled;
+        if (timeInput) timeInput.value = state.reminder.time;
+        if (statusLbl) statusLbl.textContent = state.reminder.enabled ? `On (${state.reminder.time})` : 'Off';
+      }
+
+      function checkReminderTick() {
+        if (!state.reminder.enabled) return;
+        const now = new Date();
+        const todayIso = toISODate(now);
+        if (state.reminder.lastFiredDate === todayIso) return;
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        if (`${hh}:${mm}` === state.reminder.time) {
+          state.reminder.lastFiredDate = todayIso;
+          saveReminder();
+          const msg = `Time for today's Kitzur Shulchan Aruch Yomi!`;
+          showToast(msg);
+          try {
+            if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+              new Notification('Kitzur Shulchan Aruch Yomi', { body: msg });
+            }
+          } catch (_) {}
+        }
+      }
+
+      document.getElementById('reminderToggle').addEventListener('change', async (e) => {
+        state.reminder.enabled = e.target.checked;
+        if (state.reminder.enabled) {
+          try {
+            if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
+              await Notification.requestPermission();
+            }
+          } catch (_) {}
+          showToast(`Daily reminder set for ${state.reminder.time}`);
+        } else {
+          showToast('Daily reminder turned off');
+        }
+        saveReminder();
+        syncReminderUI();
+      });
+
+      document.getElementById('reminderTimeInput').addEventListener('change', (e) => {
+        if (e.target.value) {
+          state.reminder.time = e.target.value;
+          state.reminder.lastFiredDate = '';
+          saveReminder();
+          syncReminderUI();
+          if (state.reminder.enabled) showToast(`Reminder time updated to ${state.reminder.time}`);
+        }
+      });
+
+      document.getElementById('downloadIcsBtn').addEventListener('click', () => {
+        const [hh, mm] = (state.reminder.time || '08:00').split(':');
+        const today = new Date();
+        const y = today.getFullYear();
+        const m = String(today.getMonth() + 1).padStart(2, '0');
+        const d = String(today.getDate()).padStart(2, '0');
+        const dtStart = `${y}${m}${d}T${hh}${mm}00`;
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Kitzur Yomi//Daily Reminder//EN',
+          'BEGIN:VEVENT',
+          `UID:kitzur-yomi-daily-${Date.now()}@kitzuryomi`,
+          `DTSTART:${dtStart}`,
+          'DURATION:PT10M',
+          'RRULE:FREQ=DAILY',
+          'SUMMARY:Kitzur Shulchan Aruch Yomi',
+          'DESCRIPTION:Daily 5-10 minute study of the Kitzur Shulchan Aruch Yomi.',
+          'BEGIN:VALARM',
+          'TRIGGER:PT0M',
+          'ACTION:DISPLAY',
+          'DESCRIPTION:Time for Kitzur Shulchan Aruch Yomi!',
+          'END:VALARM',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'kitzur-yomi-daily-reminder.ics';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Calendar reminder (.ics) downloaded!');
+      });
+
+      syncReminderUI();
+      setInterval(checkReminderTick, 30000);
+
+      applyThemeAndControls();
+          if (state.lastLoadedSegments) renderSegments(state.lastLoadedSegments);
+        });
+      });
+
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.theme = btn.dataset.themeBtn;
+          savePrefs();
+          applyThemeAndControls();
+        });
+      });
+
+      document.getElementById('fontDownBtn').addEventListener('click', () => {
+        if (state.fontIdx > 0) {
+          state.fontIdx -= 1;
+          savePrefs();
+          applyThemeAndControls();
+        }
+      });
+
+      document.getElementById('fontUpBtn').addEventListener('click', () => {
+        if (state.fontIdx < FONT_SIZES.length - 1) {
+          state.fontIdx += 1;
+          savePrefs();
+          applyThemeAndControls();
+        }
+      });
+
+      document.getElementById('openProgressBtn').addEventListener('click', () => {
+        renderProgressModal();
+        document.getElementById('progressModal').classList.remove('hidden');
+      });
+      document.getElementById('closeProgressBtn').addEventListener('click', () => {
+        document.getElementById('progressModal').classList.add('hidden');
+      });
+      document.getElementById('progressModal').addEventListener('click', (e) => {
+        if (e.target.id === 'progressModal') e.target.classList.add('hidden');
+      });
+
+      document.getElementById('openSettingsBtn').addEventListener('click', () => {
+        document.getElementById('settingsModal').classList.remove('hidden');
+      });
+      document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+        document.getElementById('settingsModal').classList.add('hidden');
+      });
+      document.getElementById('settingsModal').addEventListener('click', (e) => {
+        if (e.target.id === 'settingsModal') e.target.classList.add('hidden');
+      });
+
+      document.getElementById('openRulesBtn').addEventListener('click', () => {
+        document.getElementById('rulesModal').classList.remove('hidden');
+      });
+      document.getElementById('closeRulesBtn').addEventListener('click', () => {
+        document.getElementById('rulesModal').classList.add('hidden');
+      });
+      document.getElementById('rulesModal').addEventListener('click', (e) => {
+        if (e.target.id === 'rulesModal') e.target.classList.add('hidden');
+      });
+
+      document.getElementById('openJumpBtn').addEventListener('click', openJumpModal);
+      document.getElementById('closeJumpBtn').addEventListener('click', () => {
+        document.getElementById('jumpModal').classList.add('hidden');
+      });
+      document.getElementById('jumpModal').addEventListener('click', (e) => {
+        if (e.target.id === 'jumpModal') e.target.classList.add('hidden');
+      });
+
+      document.getElementById('jumpForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = parseInt(document.getElementById('simanInput').value, 10);
+        if (val >= 1 && val <= 221) {
+          state.customSiman = val;
+          document.getElementById('jumpModal').classList.add('hidden');
+          loadView();
+        }
+      });
+
+      document.getElementById('topicSearchInput').addEventListener('input', (e) => {
+        renderTOC(e.target.value);
+      });
+      document.getElementById('clearSearchBtn').addEventListener('click', () => {
+        const inp = document.getElementById('topicSearchInput');
+        inp.value = '';
+        renderTOC('');
+        inp.focus();
+      });
+
+      applyThemeAndControls();
+      if (window.lucide) window.lucide.createIcons();
+      loadView();
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
